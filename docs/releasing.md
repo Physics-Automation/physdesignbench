@@ -21,7 +21,9 @@ uv sync --locked --extra dev
 ```
 
 The bundled Harbor runtime and compatibility helper make this checkout
-self-contained. No original implementation checkout is required. Provider
+self-contained. No original implementation checkout is required. See the
+[Harbor maintenance guide](harbor-vendor.md) for the compatibility changes and
+upstream upgrade procedure. Provider
 credentials stay in your shell or an untracked env file, never build arguments.
 
 ## Build and inspect
@@ -139,6 +141,13 @@ can reach a source-bound final rejection at the licence stage; this is not
 scientific validation. The scientific command requires credentials and confirms
 that the deliberate invalid source executed before attempting a paid reference. To compare against a verified current objective,
 add `--expected-j <value>`; do not substitute an old-profile certificate.
+
+Scientific certification remains pending until both the provider-connected
+reference final and a meaningful invalid-design rejection test pass. The latter
+must reject a buildable design for a specific original validity requirement;
+a Python exception or licence failure does not count. The existing invalid-source
+check does not provide this test, and `reference_final_passed` is not a claim of
+complete certification. See the [pending checklist](releases/pilot-validation.md#scientific-certification--pending).
 
 For an ordinary experiment using a released package:
 

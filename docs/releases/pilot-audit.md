@@ -98,6 +98,9 @@ lifecycle fixes. Only the small benchmark-clock helper required by that runtime
 is included from the task runner integration. The project-specific viewer, historical run stores,
 agent campaign runners and other 25 tasks are not migrated.
 
+The [Harbor maintenance guide](../harbor-vendor.md) records the retained
+compatibility changes, snapshot provenance and upstream upgrade procedure.
+
 ## Release infrastructure reference
 
 The implementation follows Terminal-Bench's release-copy approach: leave source

@@ -2,7 +2,9 @@
 
 Only the anisotropic SWG beamsplitter Reimplementation task is released here.
 Both images are published. Harbor lifecycle and source/provenance checks pass;
-scientific certification is blocked by missing runtime simulator credentials.
+scientific certification is pending. A provider-connected reference final and a
+meaningful invalid-design rejection test are still required; simulator
+credentials are currently unavailable.
 
 - `image-manifest.json`: immutable image bindings, source commit and layer checks.
 - `harbor-validation.json`: executed lifecycle validation, including its limits.

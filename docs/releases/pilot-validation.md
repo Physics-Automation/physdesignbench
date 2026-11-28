@@ -25,6 +25,41 @@ objective agreement and scientific invalid-source rejection remain unverified on
 the published-image path. Existing offline evaluator tests pass; older-profile
 reference evidence is not substituted for a current simulation.
 
+## PR review checks
+
+The review follow-up removed the root contribution file, corrected the structural
+check to use `docs/contributing/README.md`, and documented Harbor maintenance.
+Checks rerun on 2026-11-28:
+
+- `uv sync --locked --extra dev`: passed.
+- `uv run python scripts/check_structure.py`: passed.
+- `uv run pytest tests/release tests/tasks -q`: 51 passed, six skipped.
+- `git diff --check`: passed.
+
+The skipped host tests require simulator packages unavailable in the host
+installation. The review changes do not modify the vendored runtime, task source,
+evaluators, Dockerfiles, published images or immutable manifests. Docker and
+lifecycle evidence above is retained from the pilot; these host checks do not
+constitute a new provider-connected scientific evaluation.
+
+## Scientific certification — pending
+
+Two scientific checks remain required on the published-image execution path:
+
+1. A provider-connected reference final using the current physical profile,
+   confirming validity, score eligibility and the expected objective calculation.
+2. A meaningful invalid-design test: a buildable design that violates an original
+   geometry or physical validity requirement must be rejected for that specific
+   requirement. Retain its source, evaluator diagnostics and image/profile hashes.
+   Missing credentials, licence failures or a deliberate Python exception do not
+   satisfy this check.
+
+The existing `--scientific` command attempts the reference final after an
+invalid-source execution check. That source-error check is not the invalid-design
+check above. Even a `reference_final_passed` report does not complete scientific
+certification by itself. Lifecycle success and historical certificates cannot
+replace either outstanding check.
+
 ## Published images
 
 Repository: `docker.io/physicsautomation/physdesignbench`.
@@ -76,5 +111,6 @@ uv run --env-file /path/to/private.env python -m scripts.release validate \
 
 This first confirms actual execution and rejection of the deliberately invalid
 source, then performs one independent reference final using the unchanged task
-budget and guards. It must pass before completing scientific certification.
+budget and guards. The meaningful invalid-design check listed above must also
+pass before scientific certification is complete.
 No simulator credentials should be committed or included in image builds.
