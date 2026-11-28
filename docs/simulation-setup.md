@@ -48,7 +48,7 @@ path, agent and model placeholders:
 
 ```sh
 uv run --env-file "$HOME/.config/physdesignbench/simulation.env" harbor run \
-  --path /path/to/released/task --agent <agent> --model <model>
+  --path /path/to/released/task --agent AGENT --model MODEL
 ```
 
 For the single-task image pilot, follow the [release guide](releasing.md) to
