@@ -21,6 +21,17 @@ tasks/<task-id>/
 
 Some existing tasks separate evaluator implementation into further directories. **Do not expose hidden evaluator logic or reference answers inside the agent workspace.** The isolation boundary matters more than the presence of a particular folder name.
 
+## Naming new task interfaces
+
+Use PhysDesignBench names for new public interfaces: environment variables should
+use the `PHYSDESIGNBENCH_` prefix, and project-specific build labels should use
+`org.physdesignbench.`. Keep simulator vendors' documented credential names.
+
+Imported tasks may retain legacy runtime aliases for compatibility. Those aliases
+are not a template for new contributions. Do not copy the pilot's internal
+namespace into new task packages, and do not rename its working runtime
+identifiers as part of an unrelated task contribution.
+
 ## Before opening a PR
 
 1. Confirm the instructions identify the final submission artifact unambiguously.

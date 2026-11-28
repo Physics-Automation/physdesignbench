@@ -1,0 +1,26 @@
+{
+  "evaluator_image_digest": "sha256:bf35b3e02b80b6f639a561865230baae369d005ebaa8866dec5b3b947dca8c66",
+  "invalid_design": {
+    "evaluation_mode": "final",
+    "evaluation_sha256": "9556eed2264dfb85d1037306113b0a07dfce4fc83b8ef772ca7446f57aa76245",
+    "gate_pass": false,
+    "rejection": "forbidden mask layer 99/0",
+    "score_eligible": false,
+    "submission_sha256": "f365a9747083e0d5c3caec8cb0d646af36d6c132b03fca415619bb7147c23bb4"
+  },
+  "physical_profile_sha256": "60d7a0864ebcafb1b050a594342218710feabb03cb2281167744848b6783ec89",
+  "reference": {
+    "evaluation_mode": "final",
+    "evaluation_sha256": "eafa22160d4902c095ef7ffc7eec1b7a3f606d8143f157980baf0dc984d38574",
+    "gate_pass": true,
+    "objective": 0.666180569542655,
+    "objective_recalculation": "passed",
+    "score_eligible": true,
+    "submission_sha256": "dddf9feef2a4461943f2abd931f86631ef7a53761b5b579e551cf82e55044e96"
+  },
+  "release_version": "0.1.0-pilot.1",
+  "schema_version": 1,
+  "scientific_validation": "reference_and_invalid_design_passed",
+  "state": "passed",
+  "validation_source_commit": "f32d9f2b45bb80379b0e6b3df5f4451f7cb19766"
+}

@@ -27,6 +27,12 @@ For task specifications, design examples, and results, see the [website](https:/
 
 See the [run guide](https://physdesignbench.com/run) for environment setup and execution instructions.
 
+## Task availability
+
+Task packages are being released incrementally. See the available packages in
+[`tasks/`](tasks/) and the [release guide](docs/releasing.md) for published images
+and Harbor setup.
+
 ## Contributing
 
 We welcome new design problems, expert reviews, and evaluations of additional agents.
@@ -81,3 +87,11 @@ If you use PhysDesignBench in your research, please cite:
   note = {Preprint}
 }
 ```
+
+## License
+
+Copyright 2026 PhysDesignBench contributors.
+
+PhysDesignBench's original benchmark framework and task implementations are
+licensed under the [Apache License 2.0](LICENSE). Third-party components retain
+their existing licenses and notices, including [Harbor's license](vendor/harbor/LICENSE).

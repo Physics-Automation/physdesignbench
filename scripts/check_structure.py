@@ -5,7 +5,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 required_docs = [
-    "CONTRIBUTING.md",
+    "docs/contributing/README.md",
     "docs/task-guidelines.md",
     "docs/task-format.md",
     "docs/review-guidelines.md",
