@@ -1,7 +1,7 @@
 # Release status — 0.1.0-pilot.1
 
 The SWG beamsplitter learner and evaluator images are published.
-**Scientific certification is pending.**
+**Provider-connected scientific validation passed.**
 
 ## Validation
 
@@ -12,24 +12,21 @@ The SWG beamsplitter learner and evaluator images are published.
 | Linux AMD64 image builds and content checks | Passed |
 | Registry pulls and digest-pinned task configuration | Passed |
 | Harbor startup, probes, artifact collection and independent final provenance | Passed |
-| Provider-connected reference evaluation | Pending |
-| Meaningful invalid-design rejection | Pending |
+| Provider-connected reference evaluation | Passed; valid and score-eligible, J = 0.66618 |
+| Meaningful invalid-design rejection | Passed; buildable design rejected for forbidden mask layer 99/0 |
 
 The [release records](../../releases/0.1.0-pilot.1/) contain the image manifest,
 validation results and retained lifecycle evidence.
 
 ## Scientific certification
 
-Certification requires:
+The independently graded reference final passed the current validity requirements.
+Its objective, J = 0.666180569542655, matched an independent calculation from the
+retained simulation spectrum. A buildable invalid design was rejected for a
+forbidden mask layer.
 
-1. A provider-connected reference final using the current physical profile,
-   confirming validity, score eligibility and objective calculation.
-2. Rejection of a buildable design for a specific original geometry or physical
-   validity requirement, with source, diagnostics and image/profile provenance.
-
-Container startup, licence failures and deliberate Python exceptions do not
-satisfy these requirements. The `--scientific` helper checks a reference final
-and a source-error case; the invalid-design test is a separate requirement.
+The [scientific validation summary](../../releases/0.1.0-pilot.1/scientific-validation.json)
+records the source, image and physical-profile hashes for these checks.
 
 ## Published images
 
