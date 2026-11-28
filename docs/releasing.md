@@ -162,6 +162,13 @@ benchmark attempt. Scientific results always use independent final grading.
 
 ## Add the next task
 
+For new task interfaces, follow the [PhysDesignBench naming convention](task-format.md#naming-new-task-interfaces).
+The imported pilot's environment aliases and compatibility build-label keys stay
+unchanged for this release; they are not naming examples for future tasks.
+Only declare legacy bindings when an existing imported runtime actually requires
+them. New public variables use `PHYSDESIGNBENCH_`, and new project labels use
+`org.physdesignbench.`.
+
 1. Migrate that task and only its required shared dependencies.
 2. Add `release.toml` declaring each image role's task-relative `context`,
    `dockerfile`, Harbor `config_paths`, Compose `compose_services`, optional
