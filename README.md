@@ -29,15 +29,7 @@ See the [run guide](https://physdesignbench.com/run) for environment setup and e
 
 ### Simulation requirements
 
-Tasks require their specified simulation software. Photonics tasks such as the SWG
-beamsplitter use Flexcompute PhotonForge and Tidy3D, requiring an account with the
-necessary access and simulation credits. Cloud simulation charges are separate
-from model inference costs.
-
-Set `TIDY3D_API_KEY` (or the supported `SIMCLOUD_APIKEY` alias) in a private runtime
-environment file before launching these tasks. Credentials go to the trusted
-evaluator, not the agent or Docker build. See [simulation setup](docs/simulation-setup.md)
-for account setup, exact commands, and task-specific requirements.
+Tasks may require specific simulation software, dependencies, or computational resources. See the [simulation setup guide](docs/simulation-setup.md) for setup instructions and task-specific requirements.
 
 ## Single-task image pilot
 
