@@ -88,3 +88,11 @@ If you use PhysDesignBench in your research, please cite:
   note = {Preprint}
 }
 ```
+
+## License
+
+Copyright 2026 PhysDesignBench contributors.
+
+PhysDesignBench's original benchmark framework and task implementations are
+licensed under the [Apache License 2.0](LICENSE). Third-party components retain
+their existing licenses and notices, including [Harbor's license](vendor/harbor/LICENSE).
