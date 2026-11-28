@@ -41,7 +41,7 @@ or reference source. Final grading independently rebuilds the collected submissi
 The packaged `solution/solve.sh` supplies guidance rather than installing a
 reference design. The validation helper installs the author reference in a
 disposable task copy. Provider-connected reference and invalid-design verification
-remain pending; see [release status](pilot-validation.md).
+have passed; see [release status](pilot-validation.md).
 
 Task-source hashes are recorded in [pilot-source.json](pilot-source.json).
 See [Harbor maintenance](../harbor-vendor.md) for runtime compatibility and
