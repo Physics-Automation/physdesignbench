@@ -27,6 +27,10 @@ For task specifications, design examples, and results, see the [website](https:/
 
 See the [run guide](https://physdesignbench.com/run) for environment setup and execution instructions.
 
+### Simulation requirements
+
+Tasks may require specific simulation software, dependencies, or computational resources. See the [simulation setup guide](docs/simulation-setup.md) for setup instructions and task-specific requirements.
+
 ## Task availability
 
 Task packages are being released incrementally. See the available packages in
