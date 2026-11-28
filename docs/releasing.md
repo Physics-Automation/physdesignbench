@@ -1,96 +1,118 @@
 # Releasing task images
 
-This pilot distributes **one Reimplementation task** using the existing Harbor
-architecture. It does not publish a full benchmark dataset. See the
-[pilot audit](releases/pilot-audit.md) for identification, images, trust boundaries
-and scientific-validation limits. The [validation report](releases/pilot-validation.md)
-records the published pilot and remaining certification work.
+The release tools build task images, publish versioned tags to Docker Hub, and
+generate Harbor task packages pinned to immutable image digests.
 
-## Install
+## Requirements
 
-Requires Python 3.12+, uv, Git, Docker with Buildx and a `linux/amd64` Linux
-container runtime. The original restricted builder needs nested user namespaces;
-validate this on the intended host rather than weakening its sandbox.
-Some Docker 29 containerd stores omit foreign-platform layers when exporting
-pulled images ([upstream issue](https://github.com/moby/moby/issues/52193)).
-The audit fails closed on incomplete exports. Use a fixed Docker engine or
-its classic image store; the pilot’s dedicated local VM uses the classic store.
+Install Python 3.12+, uv, Git, and Docker with Buildx. The current task images
+require Linux AMD64 and support for nested user namespaces.
 
 ```sh
 uv sync --locked --extra dev
 ```
 
-The bundled Harbor runtime and compatibility helper make this checkout
-self-contained. No original implementation checkout is required. See the
-[Harbor maintenance guide](harbor-vendor.md) for the compatibility changes and
-upstream upgrade procedure. Provider
-credentials stay in your shell or an untracked env file, never build arguments.
+See [Harbor maintenance](harbor-vendor.md) for the bundled runtime and upgrade
+instructions. Supply provider credentials at runtime, never during image builds.
 
-## Build and inspect
+## Build and check
+
+Set the task ID and a new release version:
 
 ```sh
+release_task=TASK_ID
+release_version=0.1.0
+
 uv run python -m scripts.release inventory \
-  --task anisotropic-swg-beamsplitter-v0 --version 0.1.0-pilot.1 \
-  --manifest .release/plan.json
-
-# Print the plan without building, logging in, or publishing.
+  --task "$release_task" --version "$release_version" --manifest .release/plan.json
 uv run python -m scripts.release build \
-  --task anisotropic-swg-beamsplitter-v0 --version 0.1.0-pilot.1 --dry-run
-
-# Real release builds require committed, clean source.
-uv run python -m scripts.release build \
-  --task anisotropic-swg-beamsplitter-v0 --version 0.1.0-pilot.1 \
-  --manifest .release/build.json
+  --task "$release_task" --version "$release_version" --manifest .release/build.json
 uv run python -m scripts.release check --manifest .release/build.json
 ```
 
-`--allow-dirty` permits a local development build that cannot be published.
-The build command never pushes. Buildx reuses its local layer cache. The checks
-inspect all layers, forbidden learner paths, baked environment credentials,
-platform/revision labels and offline dependency imports. Exact public AWS
-documentation example IDs are exempted by content hash; matching key-header text
-without encoded key material and unbounded binary substrings are not credentials.
-The exact SHA256 of Debian libgnutls30t64 3.8.9-3+deb13u4 is recorded as a public
-self-test-key fixture, verified against the official Debian package. Any changed
-library bytes are scanned normally; configured runtime secret values are never
-exempted. Runtime credentials are
-not required for these checks. PhotonForge package discovery is checked offline;
-its import performs online licence verification and is exercised only during
-provider-connected validation.
+Release builds require clean, committed source. Add `--dry-run` to `build` to
+preview the configuration. `--allow-dirty` permits local development builds,
+which cannot be published.
 
-## Publish explicitly
+Checks inspect image layers, credential exposure, learner/evaluator separation,
+platform and revision labels, and offline dependencies. Licensed simulator
+operations require separate provider-connected validation.
 
-Use the manual **Task image release** GitHub Actions workflow. Select the task,
-source ref and version. Leave `dry_run=true` for a build-only check; select
-`dry_run=false` only to publish. It uses the existing `DOCKERHUB_USERNAME` and
-`DOCKERHUB_TOKEN` secrets. Pull requests build and inspect without those secrets
-and can never trigger the publish step. No pull request or source change is
-merged automatically.
+## Publish
 
-The same operation can run locally after `docker login`; the CLI reads no Docker
-Hub token itself:
+Run the manual **Task image release** GitHub Actions workflow with a task ID and
+release version. Set `dry_run=true` to build and check, or `dry_run=false` to
+publish using the `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` repository secrets.
+Pull-request checks do not publish.
+
+To publish locally after `docker login`:
 
 ```sh
 uv run python -m scripts.release publish --manifest .release/build.json \
   --execute --output .release/image-manifest.json
 ```
 
-Images use the single repository `docker.io/physicsautomation/physdesignbench`,
-with tags `<task-id>-<image-role>-v<release-version>`. A version tag cannot be
-overwritten by this publisher. Use a new explicit version for changed images.
-A failed multi-image publication retains an **incomplete** report, not a complete
-release manifest. No script claims a partially published release succeeded.
+Images use `docker.io/physicsautomation/physdesignbench` with tags
+`<task-id>-<image-role>-v<release-version>`. Existing version tags are not
+overwritten. The manifest records image digests, source revisions and build inputs.
+The workflow uploads the manifest and generated task package as artifacts.
 
-The successful manifest records each task, role, registry, repository, versioned
-tag, immutable registry digest, source commit, Dockerfile, build context and
-platform. It also binds checked local image IDs and exact task-input hashes.
+## Generate a Harbor package
 
-## Recover a manifest after an upload failure
+```sh
+uv run python -m scripts.release pin --manifest .release/image-manifest.json \
+  --destination ".release/package-$release_version"
+uv run python -m scripts.release validate --manifest .release/image-manifest.json \
+  --package ".release/package-$release_version" --output .release/validation.json
+```
 
-Existing version tags are never overwritten. If registry publication succeeded
-but artifact upload failed, retain the original clean build plan, pull its
-versioned images, and rerun `check` against those images. Then resolve every
-registry digest and compare the pulled image bytes against the inspected IDs:
+The generated copy pins learner, verifier and service images to registry digests.
+Development task files are unchanged. Private credential files are rejected;
+Git metadata and interpreter caches are excluded.
+
+## Validate execution
+
+Add `--harbor` to `validate` to check container startup, probes, submission
+collection and independent final grading.
+
+The current scientific validation helper supports the SWG task's reference source:
+
+```sh
+uv run --env-file /path/to/private.env python -m scripts.release validate \
+  --manifest .release/image-manifest.json --package ".release/package-$release_version" \
+  --scientific --reference /path/to/reference.py
+```
+
+This can incur simulation charges under the task's existing limits. Add
+`--expected-j VALUE` to compare the objective with a verified current reference.
+The helper's source-error test does not replace a meaningful invalid-design test.
+Scientific certification requires both a successful provider-connected reference
+final and rejection of a buildable design for an original validity requirement.
+See the [release status](releases/pilot-validation.md#scientific-certification).
+
+## Add a task
+
+1. Add its Harbor task package and required shared dependencies.
+2. Define each image in `release.toml`: build context, Dockerfile, Harbor
+   `config_paths`, Compose `compose_services`, and any build arguments,
+   smoke commands or forbidden image paths.
+3. Declare image/digest variable bindings and review evaluator contents for
+   public distribution. Set `release.public_evaluator_reviewed=true` for a
+   reviewed separate evaluator.
+4. Build, check, publish, pin and validate the task.
+
+Single-image tasks use a learner role. Separate evaluators and other services
+use additional roles. Repeat `--task` to select multiple tasks, or use `--task all`
+for all configured tasks.
+
+Use `PHYSDESIGNBENCH_` for new project environment variables and
+`org.physdesignbench.` for new project labels. Preserve existing runtime aliases
+only where imported tasks require them; follow the [task naming guide](task-format.md#naming-new-task-interfaces).
+
+## Recover a published manifest
+
+If images were published but their manifest is unavailable, use the original
+clean build plan, pull the versioned images, then check and resolve them:
 
 ```sh
 uv run python -m scripts.release check --manifest .release/build.json
@@ -98,91 +120,4 @@ uv run python -m scripts.release resolve --manifest .release/build.json \
   --output .release/image-manifest.json
 ```
 
-This recovery command does not push. Missing images, changed task inputs,
-revision-label mismatches, or mismatched image bytes prevent a complete manifest.
-
-## Pin release copies and pull
-
-```sh
-uv run python -m scripts.release pin --manifest .release/image-manifest.json \
-  --destination .release/package-0.1.0-pilot.1
-uv run python -m scripts.release validate --manifest .release/image-manifest.json \
-  --package .release/package-0.1.0-pilot.1 --output .release/validation.json
-```
-
-Private credential files in task inputs are rejected before packaging; Git
-metadata and interpreter caches are excluded. The source task is unchanged. Release copies use `repository@sha256:...` in
-Harbor's learner/verifier fields and every configured Compose service, with no
-Compose builds. Evaluator provenance and digest environment bindings are pinned
-together; simulator credentials remain runtime substitutions. Mutable `latest`
-references are never authoritative. The workflow uploads the manifest, validation
-report and tarred Harbor task package as artifacts.
-
-## Harbor and scientific verification
-
-```sh
-# One invalid probe followed by a different invalid final source; no paid solve.
-uv run python -m scripts.release validate --manifest .release/image-manifest.json \
-  --package .release/package-0.1.0-pilot.1 --harbor
-
-# Explicitly requests one provider-connected final of the existing author fixture.
-# Supply runtime credentials in the shell, or use uv run --env-file <private-file>.
-uv run python -m scripts.release validate --manifest .release/image-manifest.json \
-  --package .release/package-0.1.0-pilot.1 --scientific \
-  --reference tests/tasks/anisotropic-swg-beamsplitter-v0/fixtures/paper_candidate_design.py
-```
-
-The latter may incur simulation charges, subject to the task's existing guards.
-It is not run automatically by the image publisher. Each validation case uses
-Harbor's standard oracle agent in a disposable task copy. The distributed
-`solution/solve.sh` is preserved. Final evaluation must be bound to the final
-source hash, not a probe result. Without simulator credentials, lifecycle checks
-can reach a source-bound final rejection at the licence stage; this is not
-scientific validation. The scientific command requires credentials and confirms
-that the deliberate invalid source executed before attempting a paid reference. To compare against a verified current objective,
-add `--expected-j <value>`; do not substitute an old-profile certificate.
-
-Scientific certification remains pending until both the provider-connected
-reference final and a meaningful invalid-design rejection test pass. The latter
-must reject a buildable design for a specific original validity requirement;
-a Python exception or licence failure does not count. The existing invalid-source
-check does not provide this test, and `reference_final_passed` is not a claim of
-complete certification. See the [pending checklist](releases/pilot-validation.md#scientific-certification--pending).
-
-For an ordinary experiment using a released package:
-
-```sh
-uv run harbor run --path .release/package-0.1.0-pilot.1/tasks/anisotropic-swg-beamsplitter-v0 \
-  --agent oracle --env docker --no-force-build --max-retries 0
-```
-
-The existing oracle hook is guidance-only, so that last command is a lifecycle
-check, not a reference solution. Choose a supported agent/model for an actual
-benchmark attempt. Scientific results always use independent final grading.
-
-## Add the next task
-
-For new task interfaces, follow the [PhysDesignBench naming convention](task-format.md#naming-new-task-interfaces).
-The imported pilot's environment aliases and compatibility build-label keys stay
-unchanged for this release; they are not naming examples for future tasks.
-Only declare legacy bindings when an existing imported runtime actually requires
-them. New public variables use `PHYSDESIGNBENCH_`, and new project labels use
-`org.physdesignbench.`.
-
-1. Migrate that task and only its required shared dependencies.
-2. Add `release.toml` declaring each image role's task-relative `context`,
-   `dockerfile`, Harbor `config_paths`, Compose `compose_services`, optional
-   `build_args`, runtime `smoke_commands`, and image-content `forbidden_paths`.
-3. Declare the existing image/digest variable names if the task uses them.
-   Existing compatibility labels can use `input_hash_kind` / `input_hash_label`.
-4. Audit public distribution of evaluator contents and set
-   `release.public_evaluator_reviewed=true` only after that review.
-5. Repeat inventory, build, inspect, publish, pin and validation with the new ID.
-
-Single-image tasks declare only the learner role. Tasks with separate verifiers
-or additional services declare additional roles and bindings. Multiple
-`--task` arguments or `--task all` select configured tasks. Unmanaged Compose
-image/build surfaces, missing contexts and path escapes fail closed. Large
-collections should dispatch tasks separately to stay within runner disk/time
-limits. Platform expansion and Harbor Hub publication are future release steps,
-not enabled by this pilot.
+Recovery verifies all image bindings and does not push or overwrite tags.

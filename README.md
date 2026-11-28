@@ -31,12 +31,11 @@ See the [run guide](https://physdesignbench.com/run) for environment setup and e
 
 Tasks may require specific simulation software, dependencies, or computational resources. See the [simulation setup guide](docs/simulation-setup.md) for setup instructions and task-specific requirements.
 
-## Single-task image pilot
+## Task availability
 
-The anisotropic SWG beamsplitter Reimplementation task is the first Docker/Harbor
-distribution pilot. See the [release guide](docs/releasing.md) and
-[task/image audit](docs/releases/pilot-audit.md). The other tasks are being ported;
-this is not yet a complete Harbor dataset release.
+Task packages are being released incrementally. See the available packages in
+[`tasks/`](tasks/) and the [release guide](docs/releasing.md) for published images
+and Harbor setup.
 
 ## Contributing
 
