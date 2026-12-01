@@ -57,7 +57,7 @@ We acknowledge the researchers who develop PhysDesignBench, contribute tasks, an
   <tr><th colspan="4" align="left"><img src="docs/assets/spacer.svg" width="900" height="0" alt="">Task Contributors</th></tr>
   <tr>
     <td width="25%"><a href="https://www.epfl.ch/labs/lwe/page-142114-en-html/">Jiahui Wang</a></td>
-    <td width="25%"></td>
+    <td width="25%"><a href="https://www.linkedin.com/in/farhadinia/">Mohammadreza Farhadinia</a></td>
     <td width="25%"></td>
     <td width="25%"></td>
   </tr>
