@@ -14,7 +14,6 @@ PhysDesignBench evaluates AI agents on physics-based engineering design. Agents 
 - [Tasks](https://physdesignbench.com/tasks)
 - [Explore results](https://physdesignbench.com/extended)
 - [Run the benchmark](https://physdesignbench.com/run)
-- [Citation (BibTeX)](https://physdesignbench.com/citation.bib)
 
 ## Benchmark
 
