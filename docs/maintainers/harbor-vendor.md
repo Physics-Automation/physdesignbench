@@ -5,15 +5,15 @@
 PhysDesignBench uses a vendored Harbor runtime to support its task execution
 contracts: separate final evaluation, trusted artifact collection, credential
 isolation and reliable process cleanup. The local dependency is selected in
-[`pyproject.toml`](../pyproject.toml) and pinned by `uv.lock` and the repository
+[`pyproject.toml`](../../pyproject.toml) and pinned by `uv.lock` and the repository
 revision. The benchmark-clock helper is in
 `runtime/compat/picagent/harbor/benchmark_status.py`.
 
 The upstream base is Harbor `v0.24.0`, commit
 `b53b8134e1241686dca7759af188f987ecc48e8b`. Fork and imported-source revisions are
-recorded in [pilot-source.json](releases/pilot-source.json). Use the complete
+recorded in [pilot-source.json](../../releases/0.1.0-pilot.1/pilot-source.json). Use the complete
 tracked vendor tree when reproducing a release; the package version alone does
-not identify its full contents. Harbor retains its [Apache 2.0 license](../vendor/harbor/LICENSE).
+not identify its full contents. Harbor retains its [Apache 2.0 license](../../vendor/harbor/LICENSE).
 
 ## Compatibility changes
 
@@ -52,7 +52,7 @@ Harbor backends.
    Also test affected cancellation, credential, reward-publication and agent
    behavior. The pilot suite alone does not cover every compatibility change.
 5. Validate Harbor execution on a compatible Docker host and complete the
-   [scientific checks](releases/pilot-validation.md#scientific-certification).
+   [scientific checks](../../releases/0.1.0-pilot.1/README.md#validation).
    Review the update before changing the production dependency.
 
 Preserve historical manifests and image digests. Publish a new image version if

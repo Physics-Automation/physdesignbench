@@ -88,7 +88,7 @@ This can incur simulation charges under the task's existing limits. Add
 The helper's source-error test does not replace a meaningful invalid-design test.
 Scientific certification requires both a successful provider-connected reference
 final and rejection of a buildable design for an original validity requirement.
-See the [release status](releases/pilot-validation.md#scientific-certification).
+See the [release status](../../releases/0.1.0-pilot.1/README.md#validation).
 
 ## Add a task
 
@@ -107,7 +107,7 @@ for all configured tasks.
 
 Use `PHYSDESIGNBENCH_` for new project environment variables and
 `org.physdesignbench.` for new project labels. Preserve existing runtime aliases
-only where imported tasks require them; follow the [task naming guide](task-format.md#naming-new-task-interfaces).
+only where imported tasks require them; follow the [task naming guide](../task-format.md#naming-new-task-interfaces).
 
 ## Recover a published manifest
 

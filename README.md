@@ -23,19 +23,11 @@ Agents work with domain-specific simulators under fixed time and evaluation budg
 
 For task specifications, design examples, and results, see the [website](https://physdesignbench.com).
 
-## Running the benchmark
+## Running PhysDesignBench
 
-See the [run guide](https://physdesignbench.com/run) for environment setup and execution instructions.
+See the [run guide](https://physdesignbench.com/run) for installation and execution. The [available task packages](tasks/) are being published incrementally; the first image release and its validation are documented in the [pilot release notes](releases/0.1.0-pilot.1/README.md).
 
-### Simulation requirements
-
-Tasks may require specific simulation software, dependencies, or computational resources. See the [simulation setup guide](docs/simulation-setup.md) for setup instructions and task-specific requirements.
-
-## Task availability
-
-Task packages are being released incrementally. See the available packages in
-[`tasks/`](tasks/) and the [release guide](docs/releasing.md) for published images
-and Harbor setup.
+Some tasks need specific simulation software or computational resources. See [simulation setup](docs/simulation-setup.md) for the relevant requirements.
 
 ## Contributing
 
