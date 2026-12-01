@@ -8,6 +8,7 @@ PhysDesignBench evaluates AI agents on physics-based engineering design. Agents 
 
 ## Links
 
+- [Paper](https://arxiv.org/abs/2611.40007)
 - [Website](https://physdesignbench.com)
 - [Leaderboard](https://physdesignbench.com/leaderboard)
 - [Tasks](https://physdesignbench.com/tasks)
@@ -84,13 +85,14 @@ If you use PhysDesignBench in your research, please cite:
 
 ```bibtex
 @misc{momeni2026physdesignbench,
-  author = {Ali Momeni},
-  title = {PhysDesignBench: Evaluating AI Agents on End-to-End Physics-Based Engineering Design},
+  title = {PhysDesignBench: Can AI Agents Perform Real-World Physics Engineering Design?},
+  author = {Ali Momeni and Babak Rahmani and Jiahui Wang and Amir Jafargholi and David Norris and Matthias Bethge and Nader Engheta and Romain Fleury},
   year = {2026},
-  url = {https://physdesignbench.com},
-  note = {Preprint}
-}
-```
+  eprint = {2611.40007},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  url = {https://arxiv.org/abs/2611.40007}
+}```
 
 ## License
 
