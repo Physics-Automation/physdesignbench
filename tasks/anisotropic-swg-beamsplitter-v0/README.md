@@ -24,6 +24,14 @@ provides bounded diagnostic feedback. Learner metrics, cloud evidence, and
 artifacts are not score authority; final verification evaluates the submitted
 source afresh.
 
-## Published images
+## Published-image pilot
 
-The [0.1.0 pilot release](../../releases/0.1.0-pilot.1/README.md) records the learner and evaluator images, scientific validation and immutable digests. The task's development configuration is unchanged; release copies pin images by digest.
+This task is the Reimplementation worked example selected for the first
+PhysDesignBench distribution pilot. See [release instructions](../../docs/releasing.md)
+and the [image/isolation audit](../../docs/releases/pilot-audit.md).
+
+There are separate learner and evaluator images. Public evaluator source and
+physical profiles are inspectable; evaluation integrity depends on independent
+execution and runtime-only credentials, not hidden image contents. Reference
+fixtures are not included in either image. Source development configuration is
+retained; release copies are generated with registry digests pinned throughout.
