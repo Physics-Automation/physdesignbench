@@ -25,7 +25,7 @@ For task specifications, design examples, and results, see the [website](https:/
 
 ## Running PhysDesignBench
 
-See the [run guide](https://physdesignbench.com/run) for installation and execution. The [available task packages](tasks/) are being published incrementally; image releases and Harbor setup are documented in the [release guide](docs/maintainers/releasing.md).
+See the [run guide](https://physdesignbench.com/run) for installation and execution. The [available task packages](tasks/) are being published incrementally; the first image release and its validation are documented in the [pilot release notes](releases/0.1.0-pilot.1/README.md).
 
 Some tasks need specific simulation software or computational resources. See [simulation setup](docs/simulation-setup.md) for the relevant requirements.
 
