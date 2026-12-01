@@ -92,7 +92,8 @@ If you use PhysDesignBench in your research, please cite:
   archivePrefix = {arXiv},
   primaryClass = {cs.LG},
   url = {https://arxiv.org/abs/2611.40007}
-}```
+}
+```
 
 ## License
 
